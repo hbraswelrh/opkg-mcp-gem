@@ -1,0 +1,36 @@
+{
+  // Gemara MCP Server — Artifact management via Model Context Protocol
+  // Container image: ghcr.io/gemaraproj/gemara-mcp (linux/amd64, linux/arm64)
+  // v0.3.0 digest: sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057
+  //
+  // Modes:
+  //   artifact (default) — full mode: validate, migrate, and guided artifact creation
+  //   advisory           — read-only mode: validate existing artifacts only
+  //
+  // Container runtimes:
+  //   Pick ONE runtime section below (docker or podman) and remove the other.
+  //   Both are provided so the package works regardless of which runtime you use.
+  //
+  "mcpServers": {
+
+    // ── Docker ───────────────────────────────────────────────────────────
+    // Artifact mode (default) — all tools: validate, migrate, wizard prompts
+    "gemara-mcp": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057",
+        "serve"
+      ]
+    },
+    // Advisory mode — read-only: validate tool only, no migration or prompts
+    "gemara-mcp-advisory": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057",
+        "serve", "--mode", "advisory"
+      ]
+    }
+  }
+}
