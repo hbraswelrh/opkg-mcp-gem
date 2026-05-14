@@ -42,13 +42,18 @@ If running from Docker, use:
         "run",
         "--rm",
         "-i",
-        "ghcr.io/gemaraproj/gemara-mcp:0.2.0",
+        "ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057",
         "serve"
       ]
     }
   }
 }
 ```
+
+> **Digest pinning**: The image reference above uses `@sha256:...` instead of a mutable tag like `:0.3.0`. This ensures you always pull the exact image that was signed and released. To find the digest for a future release, run:
+> ```bash
+> docker manifest inspect ghcr.io/gemaraproj/gemara-mcp:<TAG> | jq -r '.digest // .config.digest'
+> ```
 
 ## Server Modes
 
@@ -90,6 +95,27 @@ gemara-mcp serve --mode artifact
 | `migration` | Interactive wizard that guides you through migrating Gemara artifacts from v0 to v1 schema |
 
 
+## Testing the Configuration
+
+Pull the image and verify the MCP server starts and responds:
+
+```bash
+docker run --rm -i \
+  ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057 \
+  serve --help
+```
+
+Send an MCP `initialize` handshake over stdin to confirm the server speaks the protocol:
+
+```bash
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' \
+  | docker run --rm -i \
+    ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057 \
+    serve
+```
+
+A successful response returns JSON with `"method":"initialize"` result containing the server's capabilities and version.
+
 ## Verifying Image Signatures
 
 Released container images are signed with [cosign](https://docs.sigstore.dev/cosign/overview/) using keyless signing via GitHub Actions OIDC.
@@ -99,7 +125,7 @@ Signatures are attached to the image manifest digest.
 cosign verify \
   --certificate-identity-regexp="https://github.com/gemaraproj/gemara-mcp/.github/workflows/release.yml" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
-  ghcr.io/gemaraproj/gemara-mcp@<DIGEST>
+  ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057
 ```
 
 ## Building Docker Image

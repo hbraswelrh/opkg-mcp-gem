@@ -1,6 +1,7 @@
 {
   // Gemara MCP Server — Artifact management via Model Context Protocol
   // Container image: ghcr.io/gemaraproj/gemara-mcp (linux/amd64, linux/arm64)
+  // v0.3.0 digest: sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057
   //
   // Modes:
   //   artifact (default) — full mode: validate, migrate, and guided artifact creation
@@ -18,7 +19,7 @@
       "command": "docker",
       "args": [
         "run", "--rm", "-i",
-        "ghcr.io/gemaraproj/gemara-mcp:0.2.0",
+        "ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057",
         "serve"
       ]
     },
@@ -27,7 +28,7 @@
       "command": "docker",
       "args": [
         "run", "--rm", "-i",
-        "ghcr.io/gemaraproj/gemara-mcp:0.2.0",
+        "ghcr.io/gemaraproj/gemara-mcp@sha256:17fa445f6e1c44ec2728fca5a656d0415cf4931c392be4725f7fcf9c424e9057",
         "serve", "--mode", "advisory"
       ]
     }
